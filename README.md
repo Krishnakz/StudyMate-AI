@@ -11,7 +11,7 @@ A browser-based learning assistant built with Node.js, Express and Gemini. Its c
 ## Local reproduction
 1. Install Node.js and clone the repository.
 2. Run `npm ci`.
-3. Create a local `.env` using `.env.example` and set your own Gemini API key. Never commit it.
+3. Create a local `.env` with `GEMINI_API_KEY=your_own_key` and optionally `PORT=3000`. Never commit it.
 4. Run `npm start` from the repository root; open http://localhost:3000/.
 5. Try a conceptual question, quiz request, and a small synthetic PDF. Ask a question whose answer is absent from the PDF and check the response. Avoid personal or confidential material.
 
