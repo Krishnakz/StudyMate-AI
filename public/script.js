@@ -40,6 +40,12 @@ let currentChatId = null;
 
 let pdfMode = false;
 let uploadedPdf = false;
+let documentId = null;
+function discardDocument() {
+  if (documentId) fetch("/api/document/" + encodeURIComponent(documentId), {method: "DELETE"}).catch(() => {});
+  documentId = null;
+  uploadedPdf = false;
+}
 
 
 // =========================
@@ -232,7 +238,7 @@ function loadChat(chatId) {
   // Reset PDF mode
   pdfMode = false;
 
-  uploadedPdf = false;
+  discardDocument();
 
 
   if (pdfInput) {
@@ -420,7 +426,8 @@ async function sendMessage() {
       pdfMode &&
       uploadedPdf
         ? {
-            question: message
+            question: message,
+            documentId: documentId
           }
         : {
             message: message
@@ -996,8 +1003,9 @@ if (pdfInput) {
           await response.json();
 
 
-        if (data.success) {
-
+        if (data.success && data.documentId) {
+          discardDocument();
+          documentId = data.documentId;
           uploadedPdf = true;
 
           pdfMode = true;
@@ -1097,7 +1105,7 @@ if (removePdfBtn) {
     "click",
     function () {
 
-      uploadedPdf = false;
+      discardDocument();
 
       pdfMode = false;
 
@@ -1168,7 +1176,7 @@ document.addEventListener(
     // Reset PDF
     pdfMode = false;
 
-    uploadedPdf = false;
+    discardDocument();
 
 
     if (pdfInput) {
